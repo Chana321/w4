@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAND PRIME</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --blue:#185FA5;--blue-light:#E6F1FB;--blue-mid:#378ADD;
+      --green-light:#EAF3DE;--green-dark:#3B6D11;
+      --coral-light:#FAECE7;--coral-dark:#993C1D;
+      --yellow-light:#FEF9C3;--yellow-dark:#854D0E;
+      --gray:#6b7280;--border:#e5e7eb;--bg:#f0f4f9;
+      --nav-height:60px;
+    }
+    body{
+      font-family:'Prompt',sans-serif;
+      background:rgb(255, 255, 255);
+      color:#1a1a1a;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* --- Navbar --- */
+    .navbar{
+      position:fixed;top:0;left:0;width:100%;height:var(--nav-height);
+      background:linear-gradient(135deg,#ffffff 60%,#acacac 90%);
+      border-bottom:1px solid rgba(0,0,0,0.05);
+      z-index:1000;display:flex;align-items:center;
+    }
+    .nav-container{
+      width:100%; max-width:1140px;   /* กำหนดความกว้างเหมือน .page */
+  margin:0 auto;      /* จัดให้อยู่กลาง */padding:0 24px;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .nav-logo{text-decoration:none;display:flex;align-items:center;gap:5px;}
+    .logo-text{display:flex;flex-direction:column;line-height:1.1;padding-top:4px;}
+    .logo-img{width:60px;height:60px;border-radius:100px;object-fit:cover;flex-shrink:0;}
+    .logo-top{font-size:15px;font-weight:700;color:#1a1c1e;}
+    .logo-bottom{font-size:18px;font-weight:700;color:var(--blue-mid);margin-top:-2px;}
+    .nav-menu{display:flex;gap:8px;list-style:none;align-items:center;}
+    .nav-menu a{
+      text-decoration:none;color:#64748b;font-size:14px;font-weight:500;
+      padding:6px 16px;border-radius:30px;transition:all 0.2s ease;
+    }
+    .nav-menu a.active{color:var(--blue);font-weight:600;}
+    .nav-menu a:hover:not(.active){color:var(--blue);background:#f8fafc;}
+    .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:5px;}
+    .nav-toggle svg{width:28px;height:28px;stroke:var(--blue);}
+    .mobile-exit-section{display:none;list-style:none;width:100%;margin-bottom:0;padding:0!important;}
+
+    /* --- Mobile Navigation --- */
+    @media(max-width:768px){
+       .navbar {
+      background: #ffffff !important; /* เปลี่ยนจากไล่สีเทา เป็นสีขาวล้วนเฉพาะมือถือ */
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* เพิ่มเงาบางๆ ให้เห็นขอบชัดขึ้น */
+    }
+      :root{
+       
+    --nav-height:60px; /* 👈 ลดเฉพาะ desktop */
+              }
+      
+      .nav-container{padding:0 16px;}
+      .logo-img{width:45px;height:45px;}
+      .logo-top{font-size:14px;}
+      .logo-bottom{font-size:18px;}
+      .nav-toggle{display:block;}
+      .nav-menu{
+        position:fixed;top:0;right:0;width:190px;height:auto;max-height:85vh;
+        background:white;display:flex;flex-direction:column;border-radius:10px;
+        justify-content:flex-start;padding:0!important;gap:0!important;
+        transform:translateX(120%);will-change:transform;
+        transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
+        z-index:1001;overflow:hidden;
+      }
+      .nav-menu.active{transform:translateX(0);}
+      .nav-menu li{width:100%!important;margin:0!important;padding:0!important;list-style:none;}
+      .mobile-exit-section{display:block;width:100%;}
+      .btn-exit{
+        width:100%;height:65px;background:#386899;border:none!important;
+        display:flex;align-items:center;justify-content:center;gap:12px;
+        color:#ffffff;font-family:'Prompt',sans-serif;font-size:14.5px;font-weight:400;
+        cursor:pointer;-webkit-tap-highlight-color:transparent;
+      }
+      .btn-exit svg{width:20px;height:20px;stroke:#ffffff;}
+      .btn-exit:active{background:#185FA5;}
+      .nav-menu a{
+        font-size:15px;font-weight:400;width:100%;display:flex;
+        align-items:center;justify-content:center;padding:15px 0;
+        border-radius:0;text-decoration:none;color:#4b5563;transition:all 0.2s;
+      }
+      .nav-menu a.active{background:#e6f1fb!important;color:var(--blue-mid)!important;font-weight:600;}
+      .nav-menu li:last-child a{border-bottom:none;}
+      .hero{padding:90px 0 20px!important;margin-bottom:20px!important;}
+      .hero-sub{
+        font-size:15px!important;white-space:nowrap!important;
+        letter-spacing:-0.4px!important;justify-content:center;display:flex;width:100%;
+      }
+    }
+    @media(max-width:360px){
+      .nav-logo{gap:8px;}
+      .logo-top{font-size:13px;}
+      .logo-bottom{font-size:16px;}
+    }
+
+    /* --- Layout --- */
+    .page{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:0 28px 60px;}
+    .hero{
+      padding:100px 0 40px;
+      
+      text-align:center;margin-bottom:40px;border-bottom:none;
+    }
+    .hero-sub{
+      font-size:15px!important;font-weight:400;color:var(--blue);
+      white-space:nowrap!important;letter-spacing:-0.3px!important;
+      display:inline-flex!important;justify-content:center;
+      width:auto;margin:10px auto 0;padding-bottom:6px;
+      border-bottom:2px solid;
+      border-image:linear-gradient(to right,transparent,rgba(24,95,165,0.3),transparent) 1;
+    }
+    .hero-left{display:flex;justify-content:center;width:100%;}
+
+    /* --- Filters --- */
+    .filters-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;align-items:center;}
+    .filters-label{font-size:13px;color:var(--gray);margin-right:4px;flex:0 0 100%;margin-bottom:4px;}
+    .chip{
+      font-family:'Prompt',sans-serif;font-size:13px;padding:10px 18px;
+      border-radius:20px;border:1px solid var(--border);background:white;color:var(--gray);
+      cursor:pointer;transition:all .2s;flex:0 0 calc(50% - 4px);text-align:center;white-space:nowrap;
+    }
+    .chip:hover{border-color:var(--blue-mid);color:var(--blue-mid);}
+    .chip.active{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 4px 14px rgba(24,95,165,0.3);}
+
+    /* --- Hero Stat --- */
+    .hero-stat{
+      flex:0 0 100%;justify-content:center;margin-top:8px;
+      background:white;border:1px solid var(--border);border-radius:20px;
+      padding:7px 18px;display:inline-flex;align-items:center;gap:6px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.03);
+    }
+    .hero-stat-n{font-size:18px;font-weight:700;color:var(--blue);line-height:1.1;}
+    .hero-stat-l{font-size:14px;color:var(--gray);margin-top:2px;}
+
+    @media(min-width:768px){
+      .filters-label{flex:0 0 auto;margin-bottom:0;}
+      .chip{flex:0 0 auto;padding:7px 18px;}
+      .hero-stat{flex:0 0 auto;margin-top:0;margin-left:auto;}
+    }
+
+    /* --- Section Label --- */
+    .sec-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);margin-bottom:18px;}
+
+    /* --- Grid & Cards --- */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;}
+    .card{
+      background:white;border-radius:10px ; 
+      overflow:hidden;position:relative;opacity:0;transition:opacity .4s ease;
+      /* 2. ปรับเงาให้ "คม" ขึ้นเล็กน้อย (ลดค่า Blur ลงช่วยได้เยอะ) */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+    }
+    .card.visible{opacity:1;}
+    .card-img{position:relative;height:182px;overflow:hidden;background:var(--blue-light);}
+    .card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+    .card-tag{position:absolute;top:11px;left:11px;font-size:11px;font-weight:600;padding:3px 11px;border-radius:20px;}
+    .tag-house{background:var(--blue-light);color:var(--blue);}
+    .tag-landhouse{background:var(--green-light);color:var(--green-dark);}
+    .tag-large-land{background:var(--yellow-light);color:var(--yellow-dark);}
+    .card-body{padding:16px 18px 18px;}
+    .card-loc{font-size:11px;color:var(--gray);margin-bottom:5px;display:flex;align-items:center;gap:4px;}
+    .card-loc svg{width:11px;height:11px;flex-shrink:0;}
+    .card-name{font-size:15px;font-weight:600;color:#0f172a;margin-bottom:6px;}
+    .card-desc{font-size:13px;color:var(--gray);margin-bottom:14px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .card-foot{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;}
+    .card-price{font-size:18px;font-weight:700;color:var(--blue);}
+    .card-price small{font-size:11px;font-weight:400;color:var(--gray);margin-left:3px;}
+    .card-area{font-size:12px;color:var(--gray);}
+    .card-btn{
+      display:block;width:100%;padding:10px;text-align:center;border-radius:10px;
+      border:1px solid var(--border);font-family:'Prompt',sans-serif;font-size:13px;
+      font-weight:500;color:#0f172a;cursor:pointer;background:none;
+      transition:background .15s,border-color .15s,color .15s;
+    }
+    .card-btn:hover{background:var(--blue);color:white;border-color:var(--blue);}
+    .empty{grid-column:1/-1;text-align:center;padding:48px;color:var(--gray);font-size:14px;}
+   footer{text-align:center;padding:40px 0 0;color:#adb5bd;font-size:13px;}
+ 
+ 
+
+
+    /* --- Modal --- */
+    .modal-overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,0.58);
+      display:none;align-items:center;justify-content:center;z-index:9999;padding:16px;
+    }
+    .modal-overlay.open{display:flex;}
+    .modal-box{
+      background:white;width:100%;max-width:660px;border-radius:20px;
+      overflow:hidden;animation:popIn .3s cubic-bezier(.22,.68,0,1.2);
+      max-height:92vh;display:flex;flex-direction:column;
+    }
+    @keyframes popIn{from{transform:scale(0.88);opacity:0}to{transform:scale(1);opacity:1}}
+
+    /* Gallery */
+    .modal-gallery{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;touch-action:pan-y;}
+    .gal-track{display:flex;height:100%;transition:transform 0.7s cubic-bezier(.22,1,.36,1);}
+    .gal-slide{flex:0 0 100%;height:100%;}
+    .gal-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+    .gal-btn{
+      position:absolute;top:50%;transform:translateY(-50%);
+      background:rgba(255,255,255,.82);border:none;cursor:pointer;
+      width:38px;height:38px;border-radius:50%;font-size:20px;
+      display:flex;align-items:center;justify-content:center;
+      transition:background .15s;color:#0f172a;z-index:2;
+    }
+    .gal-btn:hover{background:white;}
+    .gal-prev{left:12px;}
+    .gal-next{right:12px;}
+    .gal-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2;}
+    .gal-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:background .2s;}
+    .gal-dot.active{background:white;}
+    .modal-close{
+      position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+      background:rgba(255,255,255,.85);border:none;cursor:pointer;font-size:17px;
+      display:flex;align-items:center;justify-content:center;color:#0f172a;z-index:10;transition:background .15s;
+    }
+    .modal-close:hover{background:white;}
+
+    /* Modal Body */
+    .modal-body{padding:22px 24px 26px;overflow-y:auto;}
+    .modal-tag-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+    .modal-tag{font-size:11px;font-weight:600;padding:3px 12px;border-radius:20px;}
+    .modal-title{font-size:21px;font-weight:700;color:#0f172a;margin-bottom:5px;line-height:1.3;}
+    .modal-loc{font-size:13px;color:var(--gray);display:flex;align-items:center;gap:4px;margin-bottom:20px;}
+    .modal-loc svg{width:13px;height:13px;flex-shrink:0;}
+    .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+    .detail-item{background:#f8fafc;border:1px solid #f1f5f9;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;}
+    .detail-label{font-size:11px;color:#64748b;margin-bottom:-2px;}
+    .detail-value{font-size:15px;font-weight:700;color:#1e293b;}
+    .detail-price .detail-value{color:#185FA5;font-size:16px;}
+    @media(max-width:360px){
+      .detail-value{font-size:13px;}
+      .detail-price .detail-value{font-size:14px;}
+    }
+    .modal-section-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--gray);margin-bottom:7px;}
+    .modal-desc-text{font-size:14px;color:#374151;line-height:1.75;margin-bottom:22px;}
+    .modal-cta{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+    .btn-cta{
+      height:45px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+      gap:10px;text-decoration:none;font-family:'Prompt',sans-serif;font-size:15px;
+      border:none;cursor:pointer;transition:transform 0.1s,opacity 0.2s;
+    }
+    .btn-cta svg,.btn-cta .cta-icon-img{width:20px;height:20px;object-fit:contain;flex-shrink:0;display:block;}
+    .btn-cta:active{transform:scale(0.98);}
+    .btn-fb{background:#065dcf;color:white!important;}
+    .btn-map{background:#0F172A;color:white!important;}
+    .btn-close-modal{background:#f1f5f9;color:#64748b!important;font-weight:400;}
+    @media(min-width:600px){
+      .modal-cta{flex-direction:row;flex-wrap:wrap;}
+      .btn-fb,.btn-map{flex:1;}
+      .btn-close-modal{width:100%;}
+    }
+
+    /* --- FAB --- */
+    .fab-wrapper{position:fixed;bottom:25px;right:25px;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:12px;}
+    .fab-options{
+      display:flex;flex-direction:column;gap:10px;visibility:hidden;opacity:0;
+      transform:translateY(40px) scale(0.6);
+      transition:all 0.3s cubic-bezier(0.175,0.885,0.32,1.275);will-change:transform,opacity;
+    }
+    .fab-options.show{visibility:visible;opacity:1;transform:translateY(0) scale(1);}
+    .fab-main{
+      width:56px;height:56px;border-radius:50%;background:#f1f3f5;border:none;
+      box-shadow:0 4px 18px rgba(0,0,0,0.15);cursor:pointer;display:flex;
+      align-items:center;justify-content:center;transition:all 0.3s ease;z-index:2;
+      padding:0;overflow:hidden;will-change:transform,background;
+      outline:none;-webkit-tap-highlight-color:transparent;user-select:none;
+    }
+    .fab-main img{width:32px;height:32px;object-fit:contain;transition:transform 0.3s ease;}
+    .fab-main.active{transform:scale(1.1);background:#e9ecef;}
+    .fab-mini{
+      width:46px;height:46px;border-radius:50%;display:flex;align-items:center;
+      justify-content:center;color:white;text-decoration:none;
+      box-shadow:0 4px 10px rgba(0,0,0,0.15);transition:transform 0.2s;
+    }
+    .fab-mini:hover{transform:scale(1.1);}
+    .fab-mini.line{background:#00b900;}
+    .fab-mini.tel{background:var(--blue-mid);}
+    .fab-mini.fb{background:#1877F2;}
+    @media(max-width:480px){
+      .fab-wrapper{bottom:20px;right:20px;gap:8px;}
+      .fab-main{width:45px;height:45px;}
+      .fab-main img{width:30px;height:30px;}
+      .fab-mini{width:40px;height:40px;}
+      .fab-options{transform:translateY(20px) scale(0.6);gap:8px;}
+    }
+
+    /* --- Touch optimization --- */
+    .nav-toggle,.btn-exit,.nav-menu a,.chip,.btn-cta,.card-btn,.fab-main,.fab-mini,.gal-btn,.modal-close{
+      touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    }
+
+
+   /* แสดงเฉพาะมือถือ */
+    .pagination {
+      display: none; justify-content: center; align-items: center;
+      gap: 10px; margin: 30px 0 60px;
+    }
+    @media (max-width: 768px) {
+      .pagination { display: flex; }
+      /* ลดภาระ GPU เพื่อลดความร้อน */
+      .card { content-visibility: auto; contain-intrinsic-size: 300px; }
+    }
+    .page-btn {
+      flex: 1; max-width: 120px; height: 45px; border: 1px solid var(--border);
+      background: white; border-radius: 12px; font-family: 'Prompt', sans-serif;
+      color: var(--blue); cursor: pointer;
+    }
+    .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .page-info { font-size: 14px; color: var(--gray); min-width: 70px; text-align: center; }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <img src="img/other/logo2.png" alt="Land Prime Logo" width="45" height="45" class="logo-img">
+        <div class="logo-text">
+          <div class="logo-top">บ้าน&ที่ดินสวย</div>
+          <div class="logo-bottom">ByOnkanok</div>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="mobile-exit-section">
+          <button class="btn-exit" onclick="closeMenu()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>ปิดหน้าต่าง</span>
+          </button>
+        </li>
+        <li><a href="#">หน้าแรก</a></li>
+        <li><a href="#grid">รายการที่ดิน</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61585932872107" target="_blank">ติดตามเรา</a></li>
+        <li><a href="tel:0882692553">โทรสอบถาม</a></li>
+      </ul>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="detailModal" onclick="overlayClick(event)">
+    <div class="modal-box">
+      <div class="modal-gallery">
+        <button class="modal-close" onclick="closeDetail()">✕</button>
+        <div class="gal-track" id="galTrack"></div>
+        <button class="gal-btn gal-prev" onclick="galMove(-1)">‹</button>
+        <button class="gal-btn gal-next" onclick="galMove(1)">›</button>
+        <div class="gal-dots" id="galDots"></div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tag-row">
+          <span class="modal-tag" id="modalTag"></span>
+        </div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-loc" id="modalLoc"></div>
+        <div class="detail-grid">
+          <div class="detail-item detail-price">
+            <div class="detail-label">ราคา</div>
+            <div class="detail-value" id="modalPrice"></div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">เนื้อที่</div>
+            <div class="detail-value" id="modalArea"></div>
+          </div>
+        </div>
+        <div class="modal-section-label">รายละเอียด</div>
+        <div class="modal-desc-text" id="modalDesc"></div>
+        <div class="modal-cta">
+          <a href="#" target="_blank" id="btnFB" class="btn-cta btn-fb">
+            <img src="img/other/face-icon.png" alt="Facebook" class="cta-icon-img">
+            <span>ดูรายละเอียดบน Facebook</span>
+          </a>
+          <a href="#" target="_blank" id="btnMap" class="btn-cta btn-map">
+            <img src="img/other/maps-icon.png" alt="Google Maps" class="cta-icon-img">
+            <span>เปิดแผนที่ Google Maps</span>
+          </a>
+          <button class="btn-cta btn-close-modal" onclick="closeDetail()">ปิดหน้านี้</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-sub">รวมที่ดินสวย & บ้าน ราคาดีที่สุดในพื้นที่ลำปาง</div>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <span class="filters-label">กรอง :</span>
+      <button class="chip active" data-f="all">ทั้งหมด</button>
+      <button class="chip" data-f="house">บ้าน/ตึกคูหา</button>
+      <button class="chip" data-f="landhouse">ที่ดินเหมาะปลูกบ้าน</button>
+      <button class="chip" data-f="large-land">ที่แปลงใหญ่</button>
+      <div class="hero-stat">
+        <div class="hero-stat-n" id="count">12</div>
+        <div class="hero-stat-l">ผลการค้นหา</div>
+      </div>
+    </div>
+
+    <div class="sec-label">รายการที่ดิน</div>
+    <div class="grid" id="grid"></div>
+
+     <footer>© 2026 LAND PRIME · All rights reserved</footer>
+
+    <!-- FAB -->
+    <div class="fab-wrapper">
+      <div class="fab-options" id="fabOptions">
+        <a href="https://www.facebook.com/profile.php?id=61585932872107" target="_blank" class="fab-mini fb" title="Facebook">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://line.me/ti/p/~YOUR_ID" target="_blank" class="fab-mini line" title="LINE">
+          <svg viewBox="0 0 40 40" width="22" height="22" fill="white"><path d="M20 2C10.06 2 2 9.16 2 17.96c0 5.87 3.7 11.01 9.27 13.93-.4 1.5-1.47 5.43-1.68 6.27-.26 1.02.37 1.01.78.74.32-.21 5.1-3.46 7.17-4.87.73.1 1.48.15 2.24.15 9.94 0 18-7.16 18-15.96C38 9.16 29.94 2 20 2z"/></svg>
+        </a>
+        <a href="tel:0882692553" class="fab-mini tel" title="โทรสอบถาม">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.81 12.81 0 0 0 .62 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.81 12.81 0 0 0 2.81.62A2 2 0 0 1 22 18.92z"></path></svg>
+        </a>
+      </div>
+      <button class="fab-main" id="fabMain" onclick="toggleFAB()" aria-label="ติดต่อเรา">
+        <img src="img/other/call.png" alt="Call Center">
+      </button>
+    </div>
+  </div>
+
+
+
+  <script>
+    /* --- 1. ข้อมูลและตัวแปรพื้นฐาน --- */
+    const DATA = [
+      {title:'ติดถนนเส้น แม่ทะ-บ้านกล้วย',img:'img/44.webp',map:'https://maps.app.goo.gl/fDf4KGpGXNbWGr36A',fbPost:'https://www.facebook.com/share/p/1C9EVoUgHa/',loc:'อ.เมือง ลำปาง',price:'290,000',type:'landhouse',area:'74 ตร.ว.',desc:'ที่ดินทำเลดี ติดถนนสายหลักแม่ทะ–บ้านกล้วย เหมาะสำหรับสร้างบ้านพักอาศัย การเดินทางสะดวก ใกล้ชุมชน ราคาพิเศษ',gallery:['img/1/3.webp','img/1/1.webp','img/1/2.webp']},
+      {title:'หมู่บ้านเด่นสโรชา',img:'img/88.webp',map:'https://maps.app.goo.gl/v6auFGytfLS6wrFo6',fbPost:'https://www.facebook.com/share/p/1CdLrD8f8Q/',loc:'ต.พิชัย อ.เมือง ลำปาง',price:'450,000',type:'landhouse',area:'99 ตร.ว.',desc:'บ้านสวยมือสอง สภาพดีพร้อมอยู่ ทำเลทองใจกลางเมือง ติดถนนสายหลัก เดินทางสะดวกทุกทิศทาง',gallery:['img/2/1.webp','img/2/2.webp']},
+      {title:'ตรงข้ามบ้านต้นมื่น',img:'img/10.webp',map:'https://maps.app.goo.gl/qoZpMRGMmEssacUX7',fbPost:'https://www.facebook.com/share/r/1KHfHwnh14/',loc:'ต.พิชัย อ.เมือง ลำปาง',price:'450,000',type:'landhouse',area:'84 ตร.ว.',desc:'ที่ดินแปลงใหญ่ ติดริมแม่น้ำวัง วิวสวยงามมาก บรรยากาศเงียบสงบ เหมาะสำหรับสร้างบ้านสวนริมน้ำ หรือลงทุน',gallery:['img/10.png','img/3/1.webp']},
+      {title:'พรประสิทธิ์ซอย 4',img:'img/11.webp',map:'https://maps.app.goo.gl/kmFYBmS5oXuTw88Q9',fbPost:'https://www.facebook.com/share/p/18E711mM6s/',loc:'ต.บ่อแฮ้ว อ.เมือง ลำปาง',price:'890,000',type:'landhouse',area:'107 ตร.ว.',desc:'ที่ดินวิวธรรมชาติสวยงาม บรรยากาศเงียบสงบ เหมาะสำหรับสร้างบ้านพักอาศัย',gallery:['img/4/1.webp','img/4/2.webp']},
+      {title:'ใกล้บ้านศรีสง่า',img:'img/14.webp',map:'https://maps.app.goo.gl/s1cPxfjVnTSGaHTX6',fbPost:'https://www.facebook.com/share/p/1PKhFC3XpN/',loc:'ต.ต้นธงชัย อ.เมือง ลำปาง',price:'450,000',type:'landhouse',area:'100 ตร.ว.',desc:'ราคาดีที่สุดในย่านแม่ทะ ทางเข้าออกสะดวก ใกล้ถนนสายหลัก เหมาะสร้างบ้าน',gallery:['img/5/1.webp','img/5/2.webp']},
+      {title:'เจน&จอย 2',img:'img/13.webp',map:'https://maps.app.goo.gl/HtCdcrpQBKBStvmJ7?g_st=ac',fbPost:'https://www.facebook.com/share/p/18HKbjrgEE/',loc:'ต.ปงแสงทอง อ.เมือง ลำปาง',price:'490,000',type:'landhouse',area:'90 ตร.ว.',desc:'ที่ดินแปลงใหญ่ มีสายน้ำผ่านตลอดปี อากาศดี ห่างจากตัวอำเภอไม่ไกล',gallery:['img/6/1.webp','img/6/2.webp']},
+      {title:'เจน&จอย 2',img:'img/28.webp',map:'https://maps.app.goo.gl/m9xHDmh63p9sJwRX7',fbPost:'https://www.facebook.com/share/v/1CVUscKT9M/',loc:'ต.บ่อแฮ้ว อ.เมือง ลำปาง',price:'750,000',type:'landhouse',area:'150 ตร.ว.',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/13/1.webp','img/13/3.webp']},
+      {title:'บ้านดงสันเงิน',img:'img/12.webp',map:'https://maps.app.goo.gl/G9LUpmBBXeHGqTQw9',fbPost:'https://www.facebook.com/share/p/1CpD1Jmeo7/',loc:'ต.บ่อแฮ้ว อ.เมือง ลำปาง',price:'500,000',type:'landhouse',area:'85 ตร.ว.',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/7/1.webp','img/7/2.webp']},
+      {title:'ใกล้วัดร่องกอก',img:'img/24.webp',map:'https://maps.app.goo.gl/m9xHDmh63p9sJwRX7',fbPost:'https://www.facebook.com/share/v/1CVUscKT9M/',loc:'ต.บ่อแฮ้ว อ.เมือง ลำปาง',price:'1,500,000',type:'landhouse',area:'1-2-30 ไร่',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/13/1.webp','img/13/3.webp']},
+      {title:'บ้านต้าหน้าค่าย',img:'img/27.webp',map:'https://maps.app.goo.gl/m9xHDmh63p9sJwRX7',fbPost:'https://www.facebook.com/share/v/1CVUscKT9M/',loc:'ต.บ่อแฮ้ว อ.เมือง ลำปาง',price:'1,750,000',type:'landhouse',area:'116 ตร.ว.',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/13/1.webp','img/13/3.webp']},
+      {title:'บ้านสวยสไตล์โมเดิร์น',img:'img/15.webp',map:'https://maps.app.goo.gl/sN5q7SyGFRhkKfT97',fbPost:'https://www.facebook.com/share/p/1CU9hgify5/',loc:'อ.เมือง ลำปาง',price:'1,450,000',type:'house',tag:'บ้านรีโนเวท',area:'60 ตร.ว.',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/8/1.webp','img/8/2.webp','img/8/3.webp','img/8/5.webp','img/8/4.webp']},
+      {title:'บ้านหรูใจกลางเมือง',img:'img/16.webp',map:'https://maps.app.goo.gl/36Zz6ojmW2L6BAqS8',fbPost:'https://www.facebook.com/share/p/18FGP8LBSC/',loc:'อ.เมือง ลำปาง',price:'6,500,000',type:'house',tag:'บ้านมือสอง',area:'60 ตร.ว.',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/9/1.webp','img/9/2.webp','img/9/3.webp','img/9/4.webp']},
+      {title:'บ้านสวยสไตล์โมเดิร์น (สร้างได้70%)',img:'img/17.webp',map:'https://maps.app.goo.gl/vnAfmHGcHY4JDSMH8',fbPost:'https://www.facebook.com/share/p/1FEu4LhLaq/',loc:'อ.เมือง ลำปาง',price:'1,250,000',type:'house',tag:'บ้านเสร้างใหม่',area:'60 ตร.ว.',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/10/1.webp','img/10/2.webp','img/10/3.webp','img/10/4.webp']},
+      {title:'บ้านกลางป่าเหมี้ยง',img:'img/18.webp',map:'https://maps.app.goo.gl/kFRnacb1xn9MsNBm8',fbPost:'https://www.facebook.com/share/p/1a8Q5NdzHq/',loc:'ต.แจ้ซ้อน อ.เมืองปาน ลำปาง',price:'2,500,000',type:'house',tag:'บ้านมือสอง',area:'60 ตร.ว.',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/11/1.webp','img/11/2.webp','img/11/3.webp','img/11/4.webp']},
+      {title:'หลังเซเว่นแจ้ห่ม',img:'img/20.webp',map:'https://maps.app.goo.gl/og4arbmztfZJdhv89',fbPost:'https://www.facebook.com/share/p/1CJ9pzwyAY/',loc:'ต.วิเชตนคร อ.แจ้ห่ม ลำปาง',price:'1,800,000',type:'house',tag:'บ้านมือสอง',area:'60 ตร.ว.',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/12/1.webp','img/12/2.webp']},
+      {title:'ตึก 3 คูหาทำเลทอง',img:'img/26.webp',map:'https://maps.app.goo.gl/og4arbmztfZJdhv89',fbPost:'https://www.facebook.com/share/p/1CJ9pzwyAY/',loc:'ต.วิเชตนคร อ.แจ้ห่ม ลำปาง',price:'19,000,000',type:'house',tag:'ตึกคูหา',area:'60 ตร.ว.',desc:'บ้านเดี่ยวชั้นเดียวสร้างใหม่ วัสดุพรีเมียม ดีไซน์ทันสมัย พร้อมเข้าอยู่',gallery:['img/12/1.webp','img/12/2.webp']},
+      {title:'ที่นา 21 ไร่',img:'img/21.webp',map:'https://maps.app.goo.gl/qoZpMRGMmEssacUX7',fbPost:'https://www.facebook.com/share/v/1U6gVnZTch/',loc:'อ.เมือง ลำปาง',price:'250,000/ไร่',type:'large-land',area:'21 ไร่',desc:'ที่นาสวย น้ำดีดินดี เหมาะทำการเกษตร'},
+      {title:'ตรงข้ามหนองกระทิง',img:'img/23.webp',map:'https://maps.app.goo.gl/qoZpMRGMmEssacUX7',fbPost:'https://www.facebook.com/share/p/1C9EVoUgHa/',loc:'อ.เมือง ลำปาง',price:'1,250,000',type:'large-land',area:'5-2-30 ไร่',desc:'ที่ดินแปลงใหญ่ ติดถนน ทำเลดีเยี่ยม'},
+      {title:'บ้านเหล่าบุญเกิด',img:'img/22.webp',map:'https://maps.app.goo.gl/qoZpMRGMmEssacUX7',fbPost:'https://www.facebook.com/share/p/1C9EVoUgHa/',loc:'อ.แจ้ห่ม ลำปาง',price:'1,800,000',type:'large-land',area:'4-2-20 ไร่',desc:'ที่ดินวิวเขา บรรยากาศดีมาก เหมาะสร้างรีสอร์ท'},
+      {title:'ติดถนนคลองชลประทาน (ตรงข้าม รร เตรียมอุดม)',img:'img/99.webp',map:'https://maps.app.goo.gl/qoZpMRGMmEssacUX7',fbPost:'https://www.facebook.com/share/p/1C9EVoUgHa/',loc:'อ.แจ้ห่ม ลำปาง',price:'5,500,000',type:'large-land',area:'2-1-80 ไร่',desc:'ที่ดินทำเลทอง ติดถนนหลักหน้าโรงเรียน'},
+      {title:'ใกล้วัดพระธาตุลำปางหลวง',img:'img/25.webp',map:'https://maps.app.goo.gl/qoZpMRGMmEssacUX7',fbPost:'https://www.facebook.com/share/p/1C9EVoUgHa/',loc:'อ.แจ้ห่ม ลำปาง',price:'1,250,000',type:'large-land',area:'2-1-65 ไร่',desc:'ที่ดินใกล้แหล่งท่องเที่ยวทางวัฒนธรรม'},
+    ];
+
+    const typeMap = { 'house':'บ้าน/ตึก', 'landhouse':'ที่ดินเหมาะปลูกบ้าน', 'large-land':'ที่แปลงใหญ่' };
+    const pinSVG = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
+    const grid = document.getElementById('grid');
+    const countEl = document.getElementById('count');
+    
+    let currentPage = 1;
+    let currentFilter = 'all';
+    const itemsPerPage = 10;
+
+    /* --- 2. การทำงานของ Card และ Animation --- */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+
+    function render(f) {
+      if (f !== currentFilter) { currentFilter = f; currentPage = 1; }
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.f === f));
+      
+      let items = DATA.map((d, i) => ({ ...d, _i: i }));
+      if (f !== 'all') items = items.filter(d => d.type === f);
+      countEl.textContent = items.length;
+
+      // Logic แยก Desktop / Mobile
+      const isMobile = window.innerWidth <= 768;
+      let displayItems = items;
+
+      if (isMobile) {
+        const totalPages = Math.ceil(items.length / itemsPerPage);
+        const start = (currentPage - 1) * itemsPerPage;
+        displayItems = items.slice(start, start + itemsPerPage);
+        if (totalPages > 1) renderPaginationUI(totalPages); else removePagination();
+      } else {
+        removePagination();
+      }
+
+      if (!displayItems.length) { grid.innerHTML = '<div class="empty">ไม่พบรายการ</div>'; return; }
+
+      grid.innerHTML = displayItems.map(d => `
+        <div class="card">
+          <div class="card-img">
+            <img src="${d.img}" alt="${d.title}" loading="lazy" decoding="async">
+            <div class="card-tag tag-${d.type}">${d.tag || typeMap[d.type]}</div>
+          </div>
+          <div class="card-body">
+            <div class="card-loc">${pinSVG}${d.loc}</div>
+            <div class="card-name">${d.title}</div>
+            <div class="card-desc">${d.desc}</div>
+            <div class="card-foot" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+              <div class="card-price" style="font-size:18px;font-weight:700;color:var(--blue);">${d.price} <small style="font-size:10px;color:gray;">บาท</small></div>
+              <div style="font-size:12px;color:gray;">${d.area}</div>
+            </div>
+            <button class="card-btn" onclick="openDetail(${d._i})">ดูรายละเอียด</button>
+          </div>
+        </div>
+      `).join('');
+      
+      grid.querySelectorAll('.card').forEach(c => observer.observe(c));
+    }
+
+    /* --- 3. Pagination UI --- */
+    function renderPaginationUI(totalPages) {
+      let p = document.querySelector('.pagination') || document.createElement('div');
+      p.className = 'pagination';
+      if (!document.querySelector('.pagination')) grid.after(p);
+      p.innerHTML = `
+        <button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">ก่อนหน้า</button>
+        <div class="page-info">${currentPage} / ${totalPages}</div>
+        <button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">ถัดไป</button>
+      `;
+    }
+    function removePagination() { const p = document.querySelector('.pagination'); if (p) p.remove(); }
+    function changePage(p) { 
+      currentPage = p; 
+      render(currentFilter); 
+      
+      // สั่งให้หน้าเว็บเลื่อนกลับไปที่บนสุด (Top: 0)
+      window.scrollTo({ 
+        top: 0, 
+        behavior: 'smooth' // ถ้าอยากให้ดีดขึ้นไปทันทีแบบไวสุดๆ ให้เปลี่ยนจาก 'smooth' เป็น 'auto'
+      }); 
+    }
+    /* --- 4. Modal & Menu --- */
+    let galImages = [];
+    let galIndex = 0;
+
+    function openDetail(idx) {
+      const d = DATA[idx];
+      galImages = (d.gallery && d.gallery.length) ? d.gallery : [d.img];
+      galIndex = 0;
+      const track = document.getElementById('galTrack');
+      track.innerHTML = galImages.map(src => `<div class="gal-slide"><img src="${src}" decoding="async"></div>`).join('');
+      track.style.transform = 'translateX(0%)';
+      document.getElementById('modalTitle').textContent = d.title;
+      document.getElementById('modalPrice').textContent = d.price + ' บาท';
+      document.getElementById('modalArea').textContent = d.area;
+      document.getElementById('modalDesc').textContent = d.desc;
+      document.getElementById('modalLoc').innerHTML = pinSVG + d.loc;
+      document.getElementById('btnFB').href = d.fbPost || '#';
+      document.getElementById('btnMap').href = d.map || '#';
+      document.getElementById('modalTag').className = 'modal-tag tag-' + d.type;
+      document.getElementById('modalTag').textContent = d.tag || typeMap[d.type];
+      document.getElementById('detailModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      buildDots();
+    }
+    function closeDetail() { document.getElementById('detailModal').classList.remove('open'); document.body.style.overflow = ''; }
+    function buildDots() {
+      const d = document.getElementById('galDots');
+      d.innerHTML = galImages.map((_, i) => `<div class="gal-dot ${i === galIndex ? 'active' : ''}" onclick="galJump(${i})"></div>`).join('');
+    }
+    function galJump(i) { galIndex = i; document.getElementById('galTrack').style.transform = `translateX(-${galIndex * 100}%)`; buildDots(); }
+    function galMove(dir) { galIndex = (galIndex + dir + galImages.length) % galImages.length; galJump(galIndex); }
+    function overlayClick(e) { if (e.target.id === 'detailModal') closeDetail(); }
+    function closeMenu() { document.getElementById('navMenu').classList.remove('active'); }
+    function toggleFAB() { document.getElementById('fabOptions').classList.toggle('show'); }
+
+    /* --- 5. เริ่มต้นระบบ --- */
+    document.getElementById('navToggle').onclick = (e) => { e.stopPropagation(); document.getElementById('navMenu').classList.toggle('active'); };
+    document.querySelectorAll('.chip').forEach(c => c.onclick = () => render(c.dataset.f));
+    window.onresize = () => render(currentFilter);
+    render('all');
+</script>
+</body>
+</html>
